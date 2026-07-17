@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Register Page</title>
+
+<style>
+    *{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+        font-family:Arial, sans-serif;
+    }
+
+    body{
+        background:#f4f4f4;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        height:100vh;
+    }
+
+    .register-box{
+        width:350px;
+        background:white;
+        padding:25px;
+        border-radius:10px;
+        box-shadow:0 4px 10px rgba(0,0,0,0.2);
+        text-align:center;
+    }
+
+    h2{
+        margin-bottom:20px;
+        color:#333;
+    }
+
+    input{
+        width:100%;
+        padding:10px;
+        margin:10px 0;
+        border:1px solid #ccc;
+        border-radius:5px;
+        font-size:15px;
+    }
+
+    button{
+        width:100%;
+        padding:10px;
+        background:#28a745;
+        color:white;
+        border:none;
+        border-radius:5px;
+        font-size:16px;
+        cursor:pointer;
+    }
+
+    button:hover{
+        background:#218838;
+    }
+
+    p{
+        margin-top:15px;
+        font-size:14px;
+    }
+
+    a{
+        text-decoration:none;
+        color:#007BFF;
+    }
+
+    a:hover{
+        text-decoration:underline;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="register-box">
+
+    <h2>Create Account</h2>
+
+    <form onsubmit="return registerUser()">
+
+        <input type="text" id="fullname" placeholder="Full Name" required>
+
+        <input type="email" id="email" placeholder="Email" required>
+
+        <input type="text" id="username" placeholder="Username" required>
+
+        <input type="password" id="password" placeholder="Password" required>
+
+        <input type="password" id="confirmPassword" placeholder="Confirm Password" required>
+
+        <button type="submit">Register</button>
+
+        <p>Already have an account?
+            <a href="login.html">Login</a>
+        </p>
+
+    </form>
+
+</div>
+
+<script>
+function registerUser() {
+
+    let fullname = document.getElementById("fullname").value;
+    let email = document.getElementById("email").value;
+    let username = document.getElementById("username").value;
+    let password = document.getElementById("password").value;
+    let confirmPassword = document.getElementById("confirmPassword").value;
+
+    // Check passwords
+    if(password !== confirmPassword){
+        alert("Passwords do not match!");
+        return false;
+    }
+
+    // Save user data in browser
+    localStorage.setItem("fullname", fullname);
+    localStorage.setItem("email", email);
+    localStorage.setItem("username", username);
+    localStorage.setItem("password", password);
+
+    alert("Registration Successful!");
+
+    // Go to Login Page
+    window.location.href = "login.html";
+
+    return false;
+}
+</script>
+
+</body>
+</html>
